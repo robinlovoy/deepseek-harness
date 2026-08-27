@@ -1,0 +1,288 @@
+.dialog {
+  width: min(980px, calc(100vw - 48px));
+  height: min(600px, calc(100vh - 64px));
+  display: flex;
+  flex-direction: column;
+  gap: 0; /* headless Modal: own the whole column budget (header/panes/footer) */
+}
+
+/* Maximized: fill the Modal mask's padded area (24px on every side). */
+.dialog.maximized {
+  width: calc(100vw - 48px);
+  height: calc(100vh - 48px);
+}
+
+/* Headless dialog chrome: title row mirrors the Modal header geometry. */
+.dialogHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex: none;
+  padding: 22px 14px 12px 24px;
+}
+
+.dialogTitle {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+  color: var(--dsw-alias-label-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.closeButton {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.closeButton:hover {
+  background: var(--dsw-alias-interactive-bg-hover);
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+
+.footer {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 24px 0;
+}
+
+.footerLeft {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--dsw-alias-fg-muted, inherit);
+  cursor: pointer;
+  user-select: none;
+}
+
+.checkbox input {
+  margin: 0;
+  accent-color: var(--dsw-alias-fg-accent, #0078d4);
+  cursor: pointer;
+}
+
+.hiddenToggle {
+  font: inherit;
+  color: var(--dsw-alias-fg-muted, inherit);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.hiddenToggle:hover {
+  background: var(--dsw-alias-bg-hover, rgba(128, 128, 128, 0.12));
+}
+
+.hiddenToggleOn {
+  color: var(--dsw-alias-fg-accent, inherit);
+}
+
+.rootError {
+  padding: 12px 16px;
+  color: var(--dsw-alias-fg-error, #d03050);
+  font-size: 13px;
+}
+
+.panes {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.tree {
+  width: 42%;
+  min-width: 220px;
+  min-height: 0;
+  overflow: auto;
+  padding: 8px 4px;
+}
+
+.treeHeader {
+  padding: 4px 12px 8px;
+  font-size: 12px;
+  color: var(--dsw-alias-fg-muted, inherit);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.treeNote {
+  padding: 2px 12px 6px;
+  font-size: 12px;
+  color: var(--dsw-alias-fg-muted, inherit);
+}
+
+.paneDivider {
+  width: 1px;
+  background: var(--dsw-alias-border-weak, rgba(128, 128, 128, 0.25));
+}
+
+.viewerPane {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+}
+
+.viewerEmpty {
+  padding: 24px 16px;
+  color: var(--dsw-alias-fg-muted, inherit);
+  font-size: 13px;
+  text-align: center;
+}
+
+.viewerError {
+  padding: 12px 16px;
+  color: var(--dsw-alias-fg-error, #d03050);
+  font-size: 13px;
+}
+
+.readBlock {
+  width: 100%;
+}
+
+.viewer {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+/* Soft-wrap mode: override the ReadBlock surface (whose root carries the
+   stable `data-read` attribute) from horizontal scrolling to wrapping. The
+   rule targets every block-level row under that root, so it never depends on
+   ReadBlock's hashed CSS-module class names; `overflow-wrap: anywhere` breaks
+   long unspaced tokens a plain pre-wrap would leave overflowing. */
+.viewer[data-wrap='on'] [data-read] div {
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere !important;
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--dsw-alias-border-weak, rgba(128, 128, 128, 0.25));
+  position: sticky;
+  bottom: 0;
+  background: var(--dsw-alias-bg-surface, #fff);
+}
+
+.pagerNote {
+  font-size: 12px;
+  color: var(--dsw-alias-fg-muted, inherit);
+  white-space: nowrap;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  padding-top: 3px;
+  padding-bottom: 3px;
+  padding-right: 8px;
+  border-radius: 6px;
+  color: var(--dsw-alias-fg, inherit);
+  white-space: nowrap;
+}
+
+.row:hover {
+  background: var(--dsw-alias-bg-hover, rgba(128, 128, 128, 0.12));
+}
+
+.selected,
+.selected:hover {
+  background: var(--dsw-alias-bg-accent-weak, rgba(0, 120, 212, 0.14));
+}
+
+.chevron {
+  width: 12px;
+  flex: none;
+  font-size: 10px;
+  color: var(--dsw-alias-fg-muted, inherit);
+}
+
+.icon {
+  flex: none;
+}
+
+.fileGlyph {
+  width: 12px;
+  flex: none;
+  text-align: center;
+  color: var(--dsw-alias-fg-muted, inherit);
+}
+
+.rowName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.size {
+  margin-left: auto;
+  padding-left: 8px;
+  font-size: 11px;
+  color: var(--dsw-alias-fg-muted, inherit);
+  flex: none;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  color: var(--dsw-alias-fg, inherit);
+  padding: 6px 8px;
+  border-radius: 6px;
+}
+
+.trigger:hover {
+  background: var(--dsw-alias-bg-hover, rgba(128, 128, 128, 0.12));
+}
+
+.triggerLabel {
+  white-space: nowrap;
+}
